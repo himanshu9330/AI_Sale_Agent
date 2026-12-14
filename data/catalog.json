@@ -1,0 +1,176 @@
+{
+  "brand": "VoltRide",
+  "note": "All prices, specifications, and offers are illustrative synthetic data for demonstration.",
+  "currency": "INR",
+  "booking": {
+    "test_ride_amount_inr": 0,
+    "test_ride_duration_mins": 20,
+    "token_booking_amount_inr": 2500,
+    "token_refundable": true,
+    "token_refund_window_days": 7
+  },
+  "scooters": [
+    {
+      "id": "vr-lite",
+      "name": "VoltRide Lite",
+      "tier": "entry",
+      "price_inr": 109999,
+      "range_km": 105,
+      "top_speed": 75,
+      "battery_kwh": 2.9,
+      "charging_time": "5 hrs 15 mins (0-80% with standard home charger)",
+      "features": [
+        "5-inch Segmented LCD Dash",
+        "Eco & Ride Modes",
+        "Reverse Assist",
+        "22L Under-seat Storage",
+        "IP67 Battery & Motor Protection"
+      ],
+      "warranty": {
+        "vehicle_years": 3,
+        "vehicle_km": 30000,
+        "battery_years": 3,
+        "battery_km": 30000,
+        "extended_warranty_available": true,
+        "extended_warranty_price_inr": 4999,
+        "extended_warranty_total_years": 5,
+        "extended_warranty_total_km": 60000
+      }
+    },
+    {
+      "id": "vr-pro",
+      "name": "VoltRide Pro",
+      "tier": "mid",
+      "price_inr": 134999,
+      "range_km": 135,
+      "top_speed": 90,
+      "battery_kwh": 3.7,
+      "charging_time": "4 hrs 30 mins (0-80% with VoltCharge Home)",
+      "features": [
+        "7-inch Touchscreen TFT with Google Maps Navigation",
+        "Eco, Ride & Sport Modes",
+        "Hill Hold Assist & AutoHold",
+        "FallSafe & Emergency Stop Signal",
+        "OTA Software Updates & App Connectivity"
+      ],
+      "warranty": {
+        "vehicle_years": 3,
+        "vehicle_km": 30000,
+        "battery_years": 5,
+        "battery_km": 60000,
+        "extended_warranty_available": true,
+        "extended_warranty_price_inr": 5999,
+        "extended_warranty_total_years": 8,
+        "extended_warranty_total_km": 80000
+      }
+    },
+    {
+      "id": "vr-apex",
+      "name": "VoltRide Apex",
+      "tier": "premium",
+      "price_inr": 162999,
+      "range_km": 160,
+      "top_speed": 100,
+      "battery_kwh": 4.5,
+      "charging_time": "3 hrs 45 mins (0-80% with VoltCharge Duo); Fast Grid 15 km / 10 mins",
+      "features": [
+        "7-inch DeepView Touchscreen with Turn-by-Turn Nav & Call/Music Control",
+        "Warp, Sport, Ride & SmartEco Modes",
+        "Dual-Channel ABS & Traction Control",
+        "MagicTwist Regenerative Braking",
+        "Transparent Side Panels & Aluminum Subframe"
+      ],
+      "warranty": {
+        "vehicle_years": 3,
+        "vehicle_km": 30000,
+        "battery_years": 5,
+        "battery_km": 60000,
+        "extended_warranty_available": true,
+        "extended_warranty_price_inr": 6999,
+        "extended_warranty_total_years": 8,
+        "extended_warranty_total_km": 80000
+      }
+    }
+  ],
+  "accessories": [
+    {
+      "id": "acc-helmet",
+      "name": "VoltRide Smart Halo Helmet",
+      "price_inr": 4999,
+      "category": "Safety",
+      "description": "ISI & DOT certified helmet with built-in Bluetooth intercom and auto-pairing with TFT dash."
+    },
+    {
+      "id": "acc-fast-charger",
+      "name": "VoltCharge Portable Fast Charger (750W)",
+      "price_inr": 8499,
+      "category": "Charging",
+      "description": "Compact weatherproof portable charger compatible with standard 5A/15A sockets."
+    },
+    {
+      "id": "acc-crash-guard",
+      "name": "Perimeter Body Guard & Crash Kit",
+      "price_inr": 2999,
+      "category": "Protection",
+      "description": "Matte-black powder-coated steel perimeter guard for urban parking protection."
+    },
+    {
+      "id": "acc-top-box",
+      "name": "26L Quick-Lock Rear Top Box",
+      "price_inr": 3999,
+      "category": "Storage",
+      "description": "Weather-sealed rear storage box that fits a full-face helmet."
+    },
+    {
+      "id": "acc-comfort-kit",
+      "name": "All-Weather Floor Mat & Gel Seat Cover",
+      "price_inr": 1499,
+      "category": "Comfort",
+      "description": "Anti-slip rubberized floor mat paired with a breathable touring gel seat cover."
+    }
+  ],
+  "emi_plans": [
+    {
+      "id": "emi-12",
+      "name": "VoltRide Quick-12",
+      "tenure_months": 12,
+      "interest_rate_pa": 8.5,
+      "min_down_payment_pct": 20,
+      "processing_fee_inr": 999
+    },
+    {
+      "id": "emi-24",
+      "name": "VoltRide Balanced-24",
+      "tenure_months": 24,
+      "interest_rate_pa": 9.5,
+      "min_down_payment_pct": 15,
+      "processing_fee_inr": 999
+    },
+    {
+      "id": "emi-36",
+      "name": "VoltRide Easy-36",
+      "tenure_months": 36,
+      "interest_rate_pa": 10.5,
+      "min_down_payment_pct": 10,
+      "processing_fee_inr": 1499
+    }
+  ],
+  "offers": [
+    {
+      "id": "offer-exchange",
+      "name": "Two-Wheeler Exchange Bonus",
+      "benefit_inr": 5000,
+      "eligibility": "Applicable on trading in any registered petrol two-wheeler (RC verification at Experience Center).",
+      "valid_on": ["vr-lite", "vr-pro", "vr-apex"],
+      "stackable": false
+    },
+    {
+      "id": "offer-state-ev",
+      "name": "Illustrative State EV Subsidy",
+      "benefit_inr": 10000,
+      "eligibility": "Subject to state government EV policy and RTO registration norms at time of delivery (synthetic estimate).",
+      "valid_on": ["vr-lite", "vr-pro", "vr-apex"],
+      "stackable": true
+    }
+  ]
+}

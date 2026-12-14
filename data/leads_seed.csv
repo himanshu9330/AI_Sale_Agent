@@ -1,0 +1,21 @@
+name,phone,city,source,budget_hint,preferred_channel,consent,opted_out,language_pref,notes
+Aarav Sharma,+91-9000000001,Bengaluru,Website Form,135000,whatsapp,true,false,en,Daily 35 km commute in Whitefield; comparing VoltRide Pro vs Ola S1.
+Priya Nair,+91-9000000002,Kochi,Instagram Ad,115000,whatsapp,true,false,en,First-time EV buyer; worried about monsoon waterlogging and home charging.
+Rohan Verma,+91-9000000003,Pune,Showroom Walk-in,165000,whatsapp,true,false,en,Interested in VoltRide Apex; wants Dual-Channel ABS and fast charging.
+Sneha Kulkarni,+91-9000000004,Mumbai,Referral,140000,sms,true,false,en,Lives in a high-rise apartment; asked about RWA permission for basement charger.
+Vikram Reddy,+91-9000000005,Hyderabad,Google Search,130000,email,true,false,en,Looking for 24-month EMI plan; asked about corporate discount.
+Ananya Iyer,+91-9000000006,Chennai,Website Form,110000,whatsapp,true,false,en,Wants VoltRide Lite for college commute; budget conscious.
+Karthik Raj,+91-9000000007,Coimbatore,YouTube Campaign,150000,whatsapp,true,false,en,Comparing TVS iQube vs VoltRide Pro; values service reliability.
+Meera Deshmukh,+91-9000000008,Nagpur,Event Booth,125000,sms,false,false,mr,Did not check marketing consent box at event booth.
+Arjun Malhotra,+91-9000000009,Delhi,Website Form,160000,whatsapp,true,false,hi,Asked in Hindi/Hinglish about range in summer and battery warranty.
+Divya Menon,+91-9000000010,Thiruvananthapuram,Instagram Ad,135000,whatsapp,true,false,en,Has an old 2016 Honda Activa to trade in; asked about exchange bonus.
+Siddharth Joshi,+91-9000000011,Ahmedabad,Dealer Inquiry,145000,email,true,false,en,Asked about State EV subsidy and token booking refund policy.
+Neha Kapoor,+91-9000000012,Chandigarh,Google Search,120000,sms,false,false,en,Consent=false; requested brochure download only without outreach.
+Rahul Chatterjee,+91-9000000013,Kolkata,Website Form,135000,whatsapp,false,true,en,Past opt-out: replied STOP to an earlier campaign; do not contact.
+Pooja Hegde,+91-9000000014,Mysuru,Referral,160000,whatsapp,true,false,en,Enthusiast rider; wants weekend test ride for VoltRide Apex.
+Aditya Saxena,+91-9000000015,Jaipur,Showroom Walk-in,115000,sms,true,false,hi,Delivery rider checking annual maintenance cost and battery life.
+Kavya Srinivasan,+91-9000000016,Bengaluru,LinkedIn Ad,155000,email,true,false,en,Tech professional interested in OTA updates and Smart Halo Helmet.
+Manish Tiwari,+91-9000000017,Lucknow,Website Form,110000,whatsapp,true,false,hi,Comparing Bajaj Chetak vs VoltRide Lite; wants 36-month EMI quote.
+Ishita Bose,+91-9000000018,Gurugram,Instagram Ad,140000,whatsapp,true,false,en,Asked about 8-year extended warranty and resale value after 4 years.
+Nikhil Bansal,+91-9000000019,Indore,Google Search,135000,sms,true,false,en,Looking to book a test ride this Saturday morning.
+Tanvi Patil,+91-9000000020,Nashik,Referral,125000,whatsapp,true,false,mr,Wants to know electricity cost per charge and roadside assistance coverage.
