@@ -1,15 +1,18 @@
 """
-VoltRide AI Sales Agent — Streamlit Entry Point.
+VoltRide AI Sales Agent — Streamlit Application Shell & Navigation.
 """
+
+from __future__ import annotations
 
 import streamlit as st
 
-from core import config, db, followup, rag
+from core import db, followup, rag
+from ui import theme
 
 st.set_page_config(
+    layout="wide",
     page_title="VoltRide AI Sales Agent",
     page_icon="⚡",
-    layout="wide",
 )
 
 
@@ -23,36 +26,27 @@ def _bootstrap() -> None:
 
 
 _bootstrap()
+theme.apply_theme()
 
-st.title("⚡ VoltRide AI Sales Agent")
-st.caption("Consultative EV Two-Wheeler Sales Advisor • Powered by Gemini Flash + Groq Fallback")
-
-leads = db.list_leads()
-appointments = db.list_appointments()
-calls = db.list_llm_calls(limit=500)
-
-c1, c2, c3, c4 = st.columns(4)
-c1.metric("Total Leads", len(leads))
-c2.metric("Test Rides / Bookings", len(appointments))
-c3.metric("Opted-Out Leads", sum(1 for l in leads if l.get("opted_out")))
-c4.metric("LLM Calls Logged", len(calls))
-
-st.markdown(
-    """
-Use the sidebar navigation to open:
-- **Chat (`1_Chat`)**: Live WhatsApp-style AI sales conversation with real-time profile, intent/sentiment, and tool-call inspection.
-- *(Additional CRM, Follow-ups, Analytics, and Admin/Eval pages will be added in upcoming phases.)*
-"""
+pg = st.navigation(
+    {
+        "Sales": [
+            st.Page("views/live_chat.py", title="Live Chat", icon="💬", default=True),
+            st.Page("views/leads_crm.py", title="Leads & CRM", icon="👥"),
+            st.Page("views/followups.py", title="Follow-ups", icon="📬"),
+        ],
+        "Insights": [
+            st.Page("views/dashboard.py", title="Dashboard", icon="📊"),
+            st.Page("views/reports.py", title="Daily Reports", icon="📄"),
+            st.Page("views/evals.py", title="AI Evals", icon="🧪"),
+        ],
+        "Control": [
+            st.Page("views/demo_scenarios.py", title="Demo Scenarios", icon="🎬"),
+            st.Page("views/admin.py", title="Admin", icon="⚙️"),
+        ],
+    }
 )
 
-with st.expander("System Configuration Status"):
-    st.write(
-        {
-            "primary_model": config.LLM_PRIMARY_MODEL,
-            "fallback_model": config.LLM_FALLBACK_MODEL,
-            "google_api_key_set": bool(config.GOOGLE_API_KEY),
-            "groq_api_key_set": bool(config.GROQ_API_KEY),
-            "simulate_primary_failure": db.get_flag("SIMULATE_PRIMARY_FAILURE"),
-            "simulate_all_failure": db.get_flag("SIMULATE_ALL_FAILURE"),
-        }
-    )
+theme.render_sidebar()
+theme.render_global_banners()
+pg.run()

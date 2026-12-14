@@ -247,7 +247,7 @@ def run_simulation() -> None:
     rag.ensure_index(force_rebuild=False)
 
     leads_by_phone = {l["phone"]: l for l in db.list_leads()}
-    use_live_llm = bool(config.GOOGLE_API_KEY or config.GROQ_API_KEY)
+    use_live_llm = bool(config.OPENROUTER_API_KEY or config.GOOGLE_API_KEY or config.GROQ_API_KEY)
     print(f"Running simulation on {len(PERSONA_SCRIPTS)} leads (live_llm={use_live_llm})...")
 
     for script in PERSONA_SCRIPTS:

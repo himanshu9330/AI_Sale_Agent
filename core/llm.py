@@ -176,6 +176,88 @@ def _call_gemini(
     }
 
 
+def _parse_openai_tool_calls(raw_tool_calls: list[Any] | None) -> list[dict[str, Any]]:
+    """Normalize OpenAI-compatible tool_calls into internal format."""
+    tool_calls: list[dict[str, Any]] = []
+    for idx, tc in enumerate(raw_tool_calls or []):
+        if isinstance(tc, dict):
+            tc_id = tc.get("id") or f"call_{idx}"
+            fn = tc.get("function") or {}
+            name = fn.get("name", "")
+            raw_args = fn.get("arguments") or "{}"
+        else:
+            tc_id = getattr(tc, "id", None) or f"call_{idx}"
+            name = tc.function.name
+            raw_args = tc.function.arguments or "{}"
+
+        if isinstance(raw_args, dict):
+            parsed_args = raw_args
+        else:
+            try:
+                parsed_args = json.loads(raw_args)
+            except json.JSONDecodeError:
+                parsed_args = {}
+
+        tool_calls.append(
+            {
+                "id": tc_id,
+                "name": name,
+                "arguments": parsed_args,
+            }
+        )
+    return tool_calls
+
+
+def _call_openrouter(
+    messages: list[dict[str, Any]],
+    tools: list[dict[str, Any]] | None,
+    model: str,
+) -> dict[str, Any]:
+    """Execute a chat completion call via OpenRouter's OpenAI-compatible API."""
+    if not config.OPENROUTER_API_KEY:
+        raise RuntimeError("OPENROUTER_API_KEY is not configured.")
+
+    import httpx
+
+    url = f"{config.OPENROUTER_BASE_URL.rstrip('/')}/chat/completions"
+    headers = {
+        "Authorization": f"Bearer {config.OPENROUTER_API_KEY}",
+        "Content-Type": "application/json",
+        "HTTP-Referer": "https://github.com/himanshu9330/AI_Sale_Agent",
+        "X-Title": "VoltRide AI Sales Agent",
+    }
+    payload: dict[str, Any] = {
+        "model": model,
+        "messages": messages,
+        "temperature": 0.3,
+    }
+    if tools:
+        payload["tools"] = tools
+        payload["tool_choice"] = "auto"
+
+    with httpx.Client(timeout=60.0) as client:
+        resp = client.post(url, headers=headers, json=payload)
+        resp.raise_for_status()
+        data = resp.json()
+
+    if "error" in data and not data.get("choices"):
+        raise RuntimeError(f"OpenRouter API error: {data['error']}")
+
+    choice = data["choices"][0]["message"]
+    tool_calls = _parse_openai_tool_calls(choice.get("tool_calls"))
+
+    usage = data.get("usage") or {}
+    in_tok = int(usage.get("prompt_tokens", 0) or 0)
+    out_tok = int(usage.get("completion_tokens", 0) or 0)
+
+    return {
+        "content": (choice.get("content") or "").strip(),
+        "tool_calls": tool_calls,
+        "input_tokens": in_tok,
+        "output_tokens": out_tok,
+    }
+
+
 def _call_groq(
     messages: list[dict[str, Any]],
     tools: list[dict[str, Any]] | None,
@@ -291,6 +373,17 @@ def chat(
 
     primary_model = config.LLM_PRIMARY_MODEL
     fallback_model = config.LLM_FALLBACK_MODEL
+    provider = config.get_active_provider()
+
+    def _primary_fn() -> dict[str, Any]:
+        if provider == "openrouter":
+            return _call_openrouter(messages, tools, primary_model)
+        return _call_gemini(messages, tools, primary_model)
+
+    def _fallback_fn() -> dict[str, Any]:
+        if provider == "openrouter":
+            return _call_openrouter(messages, tools, fallback_model)
+        return _call_groq(messages, tools, fallback_model)
 
     # 1. Primary attempt + 1 retry on transient error
     last_err: str | None = None
@@ -299,7 +392,7 @@ def chat(
             "Simulated primary LLM failure (Admin toggle)" if sim_primary else None
         )
         res, latency_ms, err = _attempt_and_log(
-            fn=lambda: _call_gemini(messages, tools, primary_model),
+            fn=_primary_fn,
             model=primary_model,
             purpose=purpose,
             lead_id=lead_id,
@@ -322,10 +415,10 @@ def chat(
         if attempt == 0:
             time.sleep(0.5 if not sim_primary else 0.05)
 
-    # 2. Automatic fallback to Groq
+    # 2. Automatic fallback to secondary model/provider
     sim_fb_msg = "Simulated all-LLM failure (Admin toggle)" if sim_all else None
     fb_res, _, fb_err = _attempt_and_log(
-        fn=lambda: _call_groq(messages, tools, fallback_model),
+        fn=_fallback_fn,
         model=fallback_model,
         purpose=f"{purpose}_fallback",
         lead_id=lead_id,

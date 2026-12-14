@@ -110,7 +110,7 @@ def run_eval_suite(
     if max_cases:
         cases = cases[:max_cases]
 
-    use_live_llm = bool(config.GOOGLE_API_KEY or config.GROQ_API_KEY)
+    use_live_llm = bool(config.OPENROUTER_API_KEY or config.GOOGLE_API_KEY or config.GROQ_API_KEY)
     rag.ensure_index(force_rebuild=False)
 
     details: list[dict[str, Any]] = []
