@@ -28,9 +28,12 @@ _GLOBAL_CSS = """
 footer { visibility: hidden; }
 [data-testid="stFooter"] { display: none; }
 
-/* ---- Tighter top padding & consistent container spacing ---- */
+/* ---- Tighter top padding (clears fixed Streamlit header) & container spacing ---- */
+[data-testid="stHeader"] {
+    background: transparent !important;
+}
 .block-container {
-    padding-top: 1.4rem !important;
+    padding-top: 3.35rem !important;
     padding-bottom: 2.2rem !important;
     max-width: 1440px;
 }
