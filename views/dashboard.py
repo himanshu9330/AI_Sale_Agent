@@ -233,7 +233,12 @@ def _render_dashboard() -> None:
         st.markdown("#### LLM Latency Trend (Avg & P95)")
         if llm_calls:
             df_c = pd.DataFrame(llm_calls)
-            df_c["date"] = pd.to_datetime(df_c["ts"], errors="coerce").dt.date
+            ts_key = next((k for k in ("timestamp", "ts", "created_at") if k in df_c.columns), None)
+            df_c["date"] = (
+                pd.to_datetime(df_c[ts_key], errors="coerce").dt.date
+                if ts_key
+                else pd.Timestamp.utcnow().date()
+            )
             df_lat = (
                 df_c.groupby("date")["latency_ms"]
                 .agg(avg="mean", p95=lambda s: float(s.quantile(0.95)))
@@ -255,7 +260,12 @@ def _render_dashboard() -> None:
         st.markdown("#### Cost Per Day Trend (USD)")
         if llm_calls:
             df_c = pd.DataFrame(llm_calls)
-            df_c["date"] = pd.to_datetime(df_c["ts"], errors="coerce").dt.date
+            ts_key = next((k for k in ("timestamp", "ts", "created_at") if k in df_c.columns), None)
+            df_c["date"] = (
+                pd.to_datetime(df_c[ts_key], errors="coerce").dt.date
+                if ts_key
+                else pd.Timestamp.utcnow().date()
+            )
             df_cost = df_c.groupby("date")["cost_usd"].sum().reset_index()
             fig_cost = px.bar(
                 df_cost,
